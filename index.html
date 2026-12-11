@@ -6,23 +6,23 @@
   <title>匹兹堡百合豚线下聚会 · 意向征集问卷</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================
-       橘里橘气主题变量
+       橘里橘气主题变量（升级暖光层次与精致玻璃质感）
        ========================================================= */
     :root {
-      --bg-top: #FFF8F0;
-      --bg-bottom: #FFEDD8;
+      --bg-top: #FFFBF6;
+      --bg-bottom: #FFE8CE;
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --border: #FBD3AB;
+      --border-soft: rgba(251, 211, 171, 0.65);
       --primary: #FF7A2F;
       --primary-deep: #EA580C;
-      --accent: #FDBA74;
       --accent-soft: #FFF1E0;
-      --border: #FCD9B6;
       --text-main: #43220E;
       --text-muted: #7C4A2B;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --shadow-warm: 0 18px 42px -14px rgba(234, 88, 12, 0.16);
+      --shadow-warm: 0 22px 48px -16px rgba(234, 88, 12, 0.16), 0 4px 16px -4px rgba(67, 34, 14, 0.05);
       --standee-scale: 1;
     }
 
@@ -40,7 +40,12 @@
     body {
       font-family: 'Noto Sans SC', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
       color: var(--text-main);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-color: var(--bg-top);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 162, 89, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(255, 196, 140, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(253, 186, 116, 0.28) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       background-attachment: fixed;
       min-height: 100vh;
       overflow-x: hidden;
@@ -69,9 +74,10 @@
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 3.5px;
       width: 0%;
-      background: linear-gradient(90deg, #FDBA74, #FF7A2F, #F97316);
+      background: linear-gradient(90deg, #FDBA74, #FF7A2F, #EA580C);
+      box-shadow: 0 1px 8px rgba(255, 122, 47, 0.45);
       z-index: 100;
       transition: width 0.08s linear;
     }
@@ -83,35 +89,44 @@
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      background-image: radial-gradient(rgba(249, 115, 22, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
     .bg-decor svg {
       position: absolute;
-      opacity: 0.12;
+      opacity: 0.13;
       color: #F97316;
+      animation: gentleFloat 9s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
     }
     .bg-decor .citrus-1 {
-      top: -40px;
-      left: 4%;
+      top: -32px;
+      left: 3%;
       width: 240px;
       height: 240px;
     }
     .bg-decor .lily-1 {
-      top: 18%;
-      right: 5%;
-      width: 210px;
-      height: 210px;
-      opacity: 0.10;
+      top: 16%;
+      right: 4%;
+      width: 220px;
+      height: 220px;
+      opacity: 0.11;
+      animation-delay: -3s;
     }
     .bg-decor .citrus-2 {
-      bottom: 6%;
-      left: 10%;
-      width: 180px;
-      height: 180px;
-      opacity: 0.08;
+      bottom: 5%;
+      left: 8%;
+      width: 190px;
+      height: 190px;
+      opacity: 0.09;
+      animation-delay: -6s;
     }
 
     /* =========================================================
-       左右两侧固定立绘 (position: fixed)
+       左右两侧固定立绘 (position: fixed + 暖橘背晕光环)
        ========================================================= */
     .side-standee {
       position: fixed;
@@ -124,6 +139,19 @@
       justify-content: flex-end;
       align-items: center;
       pointer-events: none;
+    }
+    .side-standee::before {
+      content: '';
+      position: absolute;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 62%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 158, 77, 0.22) 0%, rgba(255, 224, 189, 0) 72%);
+      filter: blur(12px);
+      z-index: -1;
     }
     .side-standee.left {
       left: 16px;
@@ -164,11 +192,14 @@
       max-height: 80vh;
       object-fit: contain;
       object-position: bottom center;
-      filter: drop-shadow(0 14px 26px rgba(234, 88, 12, 0.22));
+      filter: drop-shadow(0 16px 28px rgba(234, 88, 12, 0.22));
       transform: scale(var(--standee-scale));
       transform-origin: bottom center;
       transition: opacity 0.45s ease, transform 0.35s ease;
       user-select: none;
+    }
+    .side-standee.mode-cutout .standee-visual:hover .standee-img {
+      transform: scale(calc(var(--standee-scale) * 1.02)) translateY(-3px);
     }
 
     /* 拍立得/画框海报模式 (frame) */
@@ -176,11 +207,11 @@
       width: 92%;
       height: 70vh;
       margin-bottom: 16px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 10px 10px 26px 10px;
-      box-shadow: 0 18px 36px -12px rgba(234, 88, 12, 0.2);
+      border-radius: 24px;
+      padding: 10px 10px 28px 10px;
+      box-shadow: 0 20px 40px -12px rgba(234, 88, 12, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -191,13 +222,14 @@
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .side-standee.mode-frame .standee-visual:hover {
-      box-shadow: 0 22px 42px -10px rgba(234, 88, 12, 0.28);
+      box-shadow: 0 24px 46px -10px rgba(234, 88, 12, 0.3);
+      transform: scale(calc(var(--standee-scale) * 1.015)) translateY(-3px);
     }
     .side-standee.mode-frame .standee-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 15px;
       transition: opacity 0.45s ease;
       user-select: none;
     }
@@ -211,10 +243,10 @@
       width: 88%;
       height: 62vh;
       margin-bottom: 16px;
-      border: 2px dashed rgba(255, 122, 47, 0.45);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(8px);
+      border: 2px dashed rgba(255, 122, 47, 0.42);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -222,15 +254,16 @@
       text-align: center;
       padding: 20px;
       cursor: pointer;
+      box-shadow: 0 12px 30px -12px rgba(234, 88, 12, 0.12);
       transition: all 0.25s ease;
     }
     .standee-placeholder:hover {
       border-color: var(--primary);
-      background: rgba(255, 255, 255, 0.85);
-      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-4px);
     }
     .standee-placeholder-icon {
-      font-size: 32px;
+      font-size: 34px;
       margin-bottom: 10px;
     }
     .standee-placeholder-title {
@@ -255,10 +288,10 @@
       gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 248, 240, 0.88);
+      background: rgba(255, 250, 244, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(67, 34, 14, 0.08);
+      box-shadow: 0 4px 14px rgba(67, 34, 14, 0.1);
       z-index: 30;
     }
     .standee-dot {
@@ -284,79 +317,119 @@
       z-index: 10;
       max-width: 720px;
       margin: 0 auto;
-      padding: 28px 16px 48px;
+      padding: 30px 16px 64px;
     }
 
     /* 顶部主视觉 Header */
     .hero-card {
       position: relative;
       overflow: hidden;
-      border-radius: 26px;
-      background: linear-gradient(135deg, #FF8E3C 0%, #FF7A2F 55%, #F97316 100%);
+      border-radius: 28px;
+      background: linear-gradient(135deg, #FF9642 0%, #FF7A2F 50%, #F97316 100%);
       color: #FFFFFF;
-      padding: 28px 26px;
-      margin-bottom: 20px;
-      box-shadow: 0 16px 36px -12px rgba(249, 115, 22, 0.35);
+      padding: 30px 28px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 42px -14px rgba(249, 115, 22, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      left: -40px;
+      bottom: -55px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
+      pointer-events: none;
     }
     .hero-card::after {
       content: '';
       position: absolute;
-      right: -36px;
-      top: -36px;
-      width: 170px;
-      height: 170px;
+      right: -32px;
+      top: -32px;
+      width: 175px;
+      height: 175px;
       border-radius: 50%;
-      border: 16px solid rgba(255, 255, 255, 0.12);
+      border: 16px solid rgba(255, 255, 255, 0.13);
       pointer-events: none;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
+      font-weight: 700;
+      padding: 5px 13px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(6px);
-      letter-spacing: 0.02em;
-      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+    .hero-quick-qr {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--primary-deep);
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(154, 52, 18, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-quick-qr:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 20px rgba(154, 52, 18, 0.25);
     }
     .hero-title {
-      font-size: clamp(24px, 4vw, 32px);
+      font-size: clamp(25px, 4.2vw, 33px);
       font-weight: 900;
       letter-spacing: -0.01em;
-      line-height: 1.25;
+      line-height: 1.24;
+      text-shadow: 0 2px 10px rgba(154, 52, 18, 0.14);
     }
     .hero-subtitle {
       margin-top: 8px;
       font-size: 14.5px;
-      color: rgba(255, 248, 240, 0.95);
+      color: rgba(255, 250, 245, 0.96);
       font-weight: 400;
     }
     .hero-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
     .hero-tag {
       font-size: 12px;
-      font-weight: 500;
-      padding: 4px 11px;
+      font-weight: 600;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #FFFFFF;
+      backdrop-filter: blur(4px);
     }
 
     /* 问卷磨砂主卡片 */
     .form-card {
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      box-shadow: var(--shadow-warm);
+      border-radius: 28px;
+      box-shadow: var(--shadow-warm), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       overflow: hidden;
     }
 
@@ -367,33 +440,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px 14px;
-      padding: 14px 20px;
-      background: rgba(255, 241, 224, 0.72);
-      border-bottom: 1px solid var(--border);
+      padding: 15px 22px;
+      background: linear-gradient(90deg, rgba(255, 243, 228, 0.88), rgba(255, 248, 240, 0.88));
+      border-bottom: 1px solid var(--border-soft);
       font-size: 13px;
       color: var(--text-muted);
     }
     .form-notice-text {
       flex: 1;
       min-width: 220px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .form-notice-text strong {
       color: var(--text-main);
+    }
+    .notice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
     .external-link {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: #FFFFFF;
       border: 1px solid var(--border);
       color: var(--primary-deep);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.06);
       transition: all 0.2s ease;
     }
     .external-link:hover {
@@ -419,7 +499,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       z-index: 5;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
@@ -454,10 +534,10 @@
         height: 2950px;
       }
       .hero-card {
-        padding: 22px 18px;
+        padding: 24px 20px;
       }
       .form-notice {
-        padding: 12px 16px;
+        padding: 13px 16px;
       }
     }
 
@@ -468,9 +548,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
-      background: rgba(255, 248, 240, 0.85);
-      border-top: 1px solid var(--border);
+      padding: 16px 22px;
+      background: rgba(255, 248, 240, 0.9);
+      border-top: 1px solid var(--border-soft);
       font-size: 12.5px;
       color: var(--text-muted);
     }
@@ -478,13 +558,13 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #FFFFFF;
       color: var(--text-main);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -492,6 +572,181 @@
       border-color: var(--primary);
       color: var(--primary-deep);
       transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       群聊二维码邀请卡（票券式双栏设计 + 自动抠图橘色美化）
+       ========================================================= */
+    .group-qr-card {
+      position: relative;
+      margin-top: 24px;
+      padding: 28px 26px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 246, 235, 0.95) 100%);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-warm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      align-items: center;
+      gap: 26px;
+      overflow: hidden;
+    }
+    /* 右上角装饰橘子切片水印 */
+    .group-qr-card::before {
+      content: '🍊';
+      position: absolute;
+      right: -12px;
+      bottom: -18px;
+      font-size: 96px;
+      opacity: 0.08;
+      transform: rotate(-16deg);
+      pointer-events: none;
+    }
+    /* 左侧二维码拍立得相框 */
+    .group-qr-left {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .group-qr-frame {
+      position: relative;
+      width: 236px;
+      padding: 12px 12px 14px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      box-shadow: 0 16px 32px -12px rgba(234, 88, 12, 0.22);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .group-qr-frame:hover {
+      transform: translateY(-3px) rotate(-0.8deg);
+      box-shadow: 0 20px 38px -10px rgba(234, 88, 12, 0.28);
+    }
+    .group-qr-frame-tag {
+      margin-top: 9px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--primary-deep);
+      opacity: 0.85;
+    }
+    .group-qr-canvas,
+    .group-qr-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+    }
+    .group-qr-fallback {
+      width: 100%;
+      min-height: 208px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px dashed rgba(255, 122, 47, 0.45);
+      background: var(--bg-top);
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .group-qr-fallback:hover {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    /* 右侧信息排版区 */
+    .group-qr-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 10px;
+      padding-left: 22px;
+      border-left: 1.5px dashed var(--border);
+    }
+    .group-qr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFF1E0, #FFE4C4);
+      border: 1px solid var(--border);
+      color: var(--primary-deep);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .group-qr-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .group-qr-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .group-qr-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .group-qr-perk {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .group-qr-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .group-qr-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* 手机端自动切为居中单栏卡片 */
+    @media (max-width: 620px) {
+      .group-qr-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 24px 18px;
+        gap: 18px;
+      }
+      .group-qr-frame {
+        width: min(100%, 248px);
+      }
+      .group-qr-right {
+        align-items: center;
+        text-align: center;
+        padding-left: 0;
+        padding-top: 16px;
+        border-left: none;
+        border-top: 1.5px dashed var(--border);
+      }
+      .group-qr-perks,
+      .group-qr-tools {
+        justify-content: center;
+      }
     }
 
     /* =========================================================
@@ -514,13 +769,13 @@
       padding: 9px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       color: var(--text-main);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(67, 34, 14, 0.12);
+      box-shadow: 0 10px 24px rgba(67, 34, 14, 0.14);
       transition: all 0.2s ease;
     }
     .debug-fab:hover {
@@ -702,40 +957,49 @@
   <input id="autoFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleAutoSplitFiles(this.files)" />
   <input id="leftFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleSideFiles('left', this.files)" />
   <input id="rightFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleSideFiles('right', this.files)" />
+  <input id="groupQrFileInput" type="file" accept="image/*" class="hidden" onchange="handleGroupQrFile(this.files)" />
 
   <!-- =========================================================
-       中间主内容区：Header + 真实 Google Form 嵌套卡片
+       中间主内容区：Header + Google Form + 群聊二维码
        ========================================================= -->
   <main class="main-container">
     <!-- 顶部主视觉 Header -->
     <header class="hero-card">
-      <div class="hero-badge">🍊 Pittsburgh Yuri Meetup · 线下同好聚会</div>
+      <div class="hero-top-row">
+        <div class="hero-badge">🍊 Pittsburgh Yuri Meetup · 线下同好聚会</div>
+        <a href="#groupQrSection" class="hero-quick-qr">💬 直达群聊二维码 ↓</a>
+      </div>
       <h1 class="hero-title">匹兹堡百合豚线下聚会</h1>
       <p class="hero-subtitle">意向征集与活动脑洞收集 · 橘里橘气等你来玩</p>
       <div class="hero-tags">
-        <span class="hero-tag">CP &amp; 作品安利</span>
-        <span class="hero-tag">PPT 演讲整活</span>
-        <span class="hero-tag">才艺展演 &amp; 辩论</span>
-        <span class="hero-tag">线下扩列无料交换</span>
+        <span class="hero-tag">💕 CP &amp; 作品安利</span>
+        <span class="hero-tag">📽️ PPT 演讲整活</span>
+        <span class="hero-tag">🎤 才艺展演 &amp; 辩论</span>
+        <span class="hero-tag">🎁 线下扩列无料交换</span>
       </div>
     </header>
 
     <!-- 问卷嵌套主卡片 -->
     <section class="form-card" aria-label="意向征集问卷">
-      <!-- 顶部简洁提示条 + 备用直达链接 -->
+      <!-- 顶部简洁提示条 + 群聊跳转 + 备用直达链接 -->
       <div class="form-notice">
         <div class="form-notice-text">
           📌 <strong>填写说明：</strong>前面两道必填题（联系邮箱、Staff 意向）用于统计人数，其余内容全部选填，可直接向下滑动填写。
         </div>
-        <a
-          id="directFormLink"
-          href="https://forms.gle/oGJ7cwUsVYp6yWRF8"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="external-link"
-        >
-          ↗ 在新标签页打开
-        </a>
+        <div class="notice-actions">
+          <a href="#groupQrSection" class="external-link">
+            💬 群聊二维码
+          </a>
+          <a
+            id="directFormLink"
+            href="https://forms.gle/oGJ7cwUsVYp6yWRF8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="external-link"
+          >
+            ↗ 在新标签页打开
+          </a>
+        </div>
       </div>
 
       <!-- Google Form iframe 容器 -->
@@ -750,17 +1014,75 @@
           frameborder="0"
           marginheight="0"
           marginwidth="0"
-          scrolling="yes"
+          loading="lazy"
         >
           正在加载问卷…
         </iframe>
       </div>
 
-      <!-- 温馨小页脚 + 回到顶部 -->
+      <!-- 问卷卡片底部页脚 -->
       <footer class="form-footer">
-        <span>🍊 匹兹堡百合豚线下聚会筹备组 · 仅通过邮箱发送活动确认通知，不会对外公开</span>
+        <span>🍊 提交后请留意邮箱，时间地点敲定将统一发信通知</span>
         <button type="button" class="back-top-btn" onclick="scrollToTop()">↑ 回到顶部</button>
       </footer>
+    </section>
+
+    <!-- 群聊二维码邀请卡（双栏票券设计 + 自动裁切转为暖橘配色） -->
+    <section id="groupQrSection" class="group-qr-card" aria-label="匹兹堡百合豚讨论会群聊二维码">
+      <div class="group-qr-left">
+        <div class="group-qr-frame">
+          <canvas
+            id="groupQrCanvas"
+            class="group-qr-canvas hidden"
+            width="720"
+            height="720"
+            aria-label="匹兹堡百合豚讨论会微信群聊二维码"
+          ></canvas>
+          <img
+            id="groupQrImg"
+            class="group-qr-img hidden"
+            alt="匹兹堡百合豚讨论会微信群聊二维码"
+          />
+          <div
+            id="groupQrFallback"
+            class="group-qr-fallback hidden"
+            onclick="document.getElementById('groupQrFileInput').click()"
+            title="点击选择微信群二维码截图预览自动抠图效果"
+          >
+            <span style="font-size: 28px;">📱</span>
+            <strong style="color: var(--text-main);">点击导入微信群截图抠图</strong>
+            <span>上传 <code>images/group-qr.jpg</code> 后自动转为暖橘白底二维码</span>
+          </div>
+          <div class="group-qr-frame-tag">SCAN WITH WECHAT · 微信扫码</div>
+        </div>
+      </div>
+
+      <div class="group-qr-right">
+        <div class="group-qr-badge">🍊 匹兹堡百合豚讨论会 · 官方微信群</div>
+        <h2 class="group-qr-title">扫码加入同好筹备群</h2>
+        <p class="group-qr-desc">
+          填完意向表后欢迎直接进群！后续场地投票、时间敲定、无料拼盘与 PPT 报名都会第一时间在群里同步。
+        </p>
+        <div class="group-qr-perks">
+          <span class="group-qr-perk">📅 时间地点同步</span>
+          <span class="group-qr-perk">✨ 提前扩列找同好</span>
+          <span class="group-qr-perk">🎀 无料/谷子交流</span>
+        </div>
+        <p class="group-qr-note">手机端可长按左侧二维码识别，或截图保存到微信扫一扫</p>
+
+        <!-- 仅在调试预览模式显示，方便直接预览抠图效果并导出美化版图片 -->
+        <div id="groupQrTools" class="group-qr-tools hidden">
+          <button type="button" class="debug-btn" onclick="document.getElementById('groupQrFileInput').click()">
+            📷 选微信截图抠图
+          </button>
+          <button id="downloadGroupQrBtn" type="button" class="debug-btn hidden" onclick="downloadBeautifiedGroupQr()">
+            ⬇️ 纯净橘色二维码
+          </button>
+          <button id="downloadGroupCardBtn" type="button" class="debug-btn hidden" onclick="downloadGroupQrInviteCard()">
+            🖼️ 完整邀请卡 PNG
+          </button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -825,24 +1147,28 @@
 
   <script>
     /* =========================================================
-       🚀 部署配置区（上传 GitHub Pages 前可在此修改）
+       🚀 部署配置区（粘贴到 GitHub 前可按你的图片文件名微调）
        ========================================================= */
     const GOOGLE_FORM_EMBED_URL = 'https://docs.google.com/forms/d/1pqnwduZU_ZTWgc8JJONU7zcy2zwhZwKPlJhAPSdAckQ/viewform?embedded=true';
     const GOOGLE_FORM_DIRECT_URL = 'https://forms.gle/oGJ7cwUsVYp6yWRF8';
 
-    // 左侧固定立绘路径（正式部署到 GitHub Pages 时，把图片放进 images/ 目录并取消注释即可）
-    // 把你的图片路径填进左右两组（数量随意，会自动轮播）
-const DEFAULT_LEFT_ARTS = [
-  "images/art1.png",
-  "images/art2.png",
-  "images/art6.png"
-];
-const DEFAULT_RIGHT_ARTS = [
-  "images/art3.png",
-  "images/art4.png",
-  "images/art5.png"
-];
+    // 微信群聊二维码路径：把微信群二维码截图重命名为 group-qr.jpg 放入仓库 images/ 即可
+    // 网页会自动裁掉头像与上下文字，并把深色截图反转为白底+焦糖棕+橘色图标（7天后换图只需替换同名文件）
+    const GROUP_QR_IMAGE = './images/group-qr.jpg';
 
+    // 左侧固定立绘路径（根据你仓库 images/ 里的实际文件名修改）
+    const DEFAULT_LEFT_ARTS = [
+      './images/art1.png',
+      './images/art2.png',
+      './images/art6.png',
+    ];
+
+    // 右侧固定立绘路径
+    const DEFAULT_RIGHT_ARTS = [
+      './images/art3.png',
+      './images/art4.png',
+      './images/art5.png',
+    ];
 
     // 立绘默认展示模式：'cutout'（透明立绘带柔和投影） | 'frame'（精致暖橘拍立得/画框海报）
     const ART_DISPLAY_MODE = 'cutout';
@@ -850,7 +1176,7 @@ const DEFAULT_RIGHT_ARTS = [
     // 多张立绘自动轮播间隔（毫秒），设为 0 则关闭自动轮播
     const AUTO_SLIDESHOW_MS = 6000;
 
-    // 正式部署到 GitHub Pages 并填好上方图片路径后，可改为 false 隐藏右下角“🎨 立绘调试”按钮，让页面更纯净
+    // 调试开关：在本地/预览时设为 true 可试用抠图和下载美化版 PNG；正式发布到 GitHub 时改为 false 即可隐藏调试按钮
     const SHOW_ART_PREVIEW_CONTROLS = false;
 
     /* =========================================================
@@ -871,43 +1197,421 @@ const DEFAULT_RIGHT_ARTS = [
       const loader = document.getElementById('iframeLoader');
       const directLink = document.getElementById('directFormLink');
 
-      directLink.href = GOOGLE_FORM_DIRECT_URL;
-      iframe.addEventListener('load', () => {
-        loader.classList.add('hidden');
-      });
-      iframe.src = GOOGLE_FORM_EMBED_URL;
+      if (directLink) directLink.href = GOOGLE_FORM_DIRECT_URL;
+      if (iframe) {
+        iframe.addEventListener('load', () => {
+          if (loader) loader.classList.add('hidden');
+        });
+        iframe.src = GOOGLE_FORM_EMBED_URL;
+      }
 
       // 兜底：3.5 秒后确保隐藏加载层，避免某些浏览器插件阻止 onload
-      setTimeout(() => loader.classList.add('hidden'), 3500);
+      setTimeout(() => {
+        if (loader) loader.classList.add('hidden');
+      }, 3500);
 
-      // 2. 初始化立绘与调试面板
+      // 2. 初始化左右立绘（若默认相对路径在当前环境不存在，自动平滑回退到占位展位）
       setDisplayMode(state.mode);
       renderSide('left', false);
       renderSide('right', false);
 
+      // 3. 初始化群聊二维码（自动抠图 + 暖橘美化）
+      initGroupQr();
+
       if (SHOW_ART_PREVIEW_CONTROLS) {
-        document.getElementById('debugFabWrap').classList.remove('hidden');
+        const fabWrap = document.getElementById('debugFabWrap');
+        const qrTools = document.getElementById('groupQrTools');
+        if (fabWrap) fabWrap.classList.remove('hidden');
+        if (qrTools) qrTools.classList.remove('hidden');
       }
 
       startSlideshowTimer();
       updateSlideshowButton();
 
-      // 3. 顶部阅读进度条监听
+      // 4. 顶部阅读进度条监听
       window.addEventListener('scroll', updateScrollProgress, { passive: true });
     });
 
-    /* =========================================================
-       顶部阅读进度条 & 回到顶部
-       ========================================================= */
     function updateScrollProgress() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const bar = document.getElementById('scrollProgress');
+      if (!bar) return;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      document.getElementById('scrollProgress').style.width = pct + '%';
+      const percent = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      bar.style.width = percent + '%';
     }
 
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       微信群聊二维码自动抠图、深色反白并重绘为橘色主题
+       ========================================================= */
+    function initGroupQr() {
+      const qrCanvas = document.getElementById('groupQrCanvas');
+      const qrImg = document.getElementById('groupQrImg');
+      const qrFallback = document.getElementById('groupQrFallback');
+      if (!qrImg || !qrFallback) return;
+
+      const loaderImg = new Image();
+      loaderImg.onload = () => {
+        renderBeautifiedGroupQr(loaderImg, GROUP_QR_IMAGE);
+      };
+      loaderImg.onerror = () => {
+        if (qrCanvas) qrCanvas.classList.add('hidden');
+        qrImg.classList.add('hidden');
+        qrFallback.classList.remove('hidden');
+      };
+      loaderImg.src = GROUP_QR_IMAGE;
+    }
+
+    function handleGroupQrFile(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          renderBeautifiedGroupQr(img, ev.target.result);
+          showToast('已自动抠图并转为橘色主题二维码！');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(fileList[0]);
+    }
+
+    /**
+     * 自动定位微信截图中的二维码正方形区域：
+     * - 自动裁掉顶部群头像、群名称和底部过期提示文字
+     * - 深色模式截图自动反转为“纯白底 + 焦糖棕码点 + 橘色微信中心图标”
+     * - 若遇本地 file:// 跨域限制，自动安全回退显示原图
+     */
+    function renderBeautifiedGroupQr(img, fallbackSrc) {
+      const qrCanvas = document.getElementById('groupQrCanvas');
+      const qrImg = document.getElementById('groupQrImg');
+      const qrFallback = document.getElementById('groupQrFallback');
+      const dlBtn = document.getElementById('downloadGroupQrBtn');
+      const dlCardBtn = document.getElementById('downloadGroupCardBtn');
+
+      try {
+        const maxDim = 1200;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const sw = Math.max(1, Math.round(img.width * scale));
+        const sh = Math.max(1, Math.round(img.height * scale));
+
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = sw;
+        srcCanvas.height = sh;
+        const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+        srcCtx.drawImage(img, 0, 0, sw, sh);
+
+        const { data } = srcCtx.getImageData(0, 0, sw, sh);
+
+        // 1. 采样四角判断是否为深色模式微信截图
+        const samplePoints = [
+          [4, 4],
+          [sw - 5, 4],
+          [4, sh - 5],
+          [sw - 5, sh - 5],
+        ];
+        let bgLumSum = 0;
+        samplePoints.forEach(([x, y]) => {
+          const idx = (Math.max(0, y) * sw + Math.max(0, x)) * 4;
+          bgLumSum += 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+        });
+        const bgLum = bgLumSum / samplePoints.length;
+        const isDark = bgLum < 128;
+
+        const isQrFg = (r, g, b, a) => {
+          if (a < 128) return false;
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const sat = Math.max(r, g, b) - Math.min(r, g, b);
+          return isDark ? (lum > 185 && sat < 45) : (lum < 85 && sat < 45);
+        };
+
+        // 2. 逐行投影锁定二维码主体垂直区间（自动过滤顶部头像、标题和底部过期文字）
+        const activeRows = new Uint8Array(sh);
+        for (let y = 0; y < sh; y++) {
+          let count = 0;
+          let minX = sw;
+          let maxX = -1;
+          for (let x = 0; x < sw; x++) {
+            const p = (y * sw + x) * 4;
+            if (isQrFg(data[p], data[p + 1], data[p + 2], data[p + 3])) {
+              count++;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+            }
+          }
+          if (count >= sw * 0.08 && maxX - minX >= sw * 0.4) {
+            activeRows[y] = 1;
+          }
+        }
+
+        // 查找最长的连续垂直区间（允许极小断层）
+        let bestTop = -1;
+        let bestBot = -1;
+        let curTop = -1;
+        let gap = 0;
+        for (let y = 0; y < sh; y++) {
+          if (activeRows[y]) {
+            if (curTop === -1) curTop = y;
+            gap = 0;
+          } else if (curTop !== -1) {
+            gap++;
+            if (gap > 3) {
+              const curBot = y - gap;
+              if (curBot - curTop > bestBot - bestTop) {
+                bestTop = curTop;
+                bestBot = curBot;
+              }
+              curTop = -1;
+              gap = 0;
+            }
+          }
+        }
+        if (curTop !== -1) {
+          const curBot = sh - 1 - gap;
+          if (curBot - curTop > bestBot - bestTop) {
+            bestTop = curTop;
+            bestBot = curBot;
+          }
+        }
+
+        // 3. 精确计算二维码正方形边界
+        let cropX = 0;
+        let cropY = 0;
+        let cropSize = Math.min(sw, sh);
+
+        if (bestBot - bestTop >= sw * 0.35) {
+          const bandH = bestBot - bestTop + 1;
+          const colThresh = Math.max(4, Math.round(bandH * 0.03));
+          let colMin = sw;
+          let colMax = -1;
+
+          for (let x = 0; x < sw; x++) {
+            let colCount = 0;
+            for (let y = bestTop; y <= bestBot; y++) {
+              const p = (y * sw + x) * 4;
+              if (isQrFg(data[p], data[p + 1], data[p + 2], data[p + 3])) colCount++;
+            }
+            if (colCount >= colThresh) {
+              if (x < colMin) colMin = x;
+              if (x > colMax) colMax = x;
+            }
+          }
+
+          if (colMax > colMin) {
+            const pad = 2;
+            const x0 = Math.max(0, colMin - pad);
+            const x1 = Math.min(sw - 1, colMax + pad);
+            const y0 = Math.max(0, bestTop - pad);
+            const y1 = Math.min(sh - 1, bestBot + pad);
+            const wBox = x1 - x0 + 1;
+            const hBox = y1 - y0 + 1;
+            cropSize = Math.min(Math.max(wBox, hBox), sw, sh);
+            cropX = Math.max(0, Math.min(sw - cropSize, Math.round((x0 + x1) / 2 - cropSize / 2)));
+            cropY = Math.max(0, Math.min(sh - cropSize, Math.round((y0 + y1) / 2 - cropSize / 2)));
+          }
+        }
+
+        // 4. 逐像素重绘为焦糖棕码点 (#43220E) + 橘色微信图标 (#FF7A2F) + 纯白底 (#FFFFFF)
+        const cropCanvas = document.createElement('canvas');
+        cropCanvas.width = cropSize;
+        cropCanvas.height = cropSize;
+        const cropCtx = cropCanvas.getContext('2d', { willReadFrequently: true });
+        cropCtx.drawImage(srcCanvas, cropX, cropY, cropSize, cropSize, 0, 0, cropSize, cropSize);
+
+        const cropImgData = cropCtx.getImageData(0, 0, cropSize, cropSize);
+        const cd = cropImgData.data;
+        const half = cropSize / 2;
+        const centerRadius = cropSize * 0.095;
+
+        for (let py = 0; py < cropSize; py++) {
+          for (let px = 0; px < cropSize; px++) {
+            const p = (py * cropSize + px) * 4;
+            const r = cd[p];
+            const g = cd[p + 1];
+            const b = cd[p + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            const inCenter = Math.abs(px - half) <= centerRadius && Math.abs(py - half) <= centerRadius;
+
+            // 浅色模式若中心是彩色微信图标则保留原色
+            if (inCenter && !isDark && sat > 45) continue;
+
+            let t = isDark
+              ? (lum - (bgLum + 24)) / Math.max(1, 228 - (bgLum + 24))
+              : (230 - lum) / 195;
+            t = Math.max(0, Math.min(1, t));
+            // 锐化对比度，保证微信秒扫识别
+            t = t < 0.24 ? 0 : t > 0.76 ? 1 : (t - 0.24) / 0.52;
+
+            const inkR = inCenter ? 255 : 67;
+            const inkG = inCenter ? 122 : 34;
+            const inkB = inCenter ? 47 : 14;
+
+            cd[p] = Math.round(255 * (1 - t) + inkR * t);
+            cd[p + 1] = Math.round(255 * (1 - t) + inkG * t);
+            cd[p + 2] = Math.round(255 * (1 - t) + inkB * t);
+            cd[p + 3] = 255;
+          }
+        }
+        cropCtx.putImageData(cropImgData, 0, 0);
+
+        // 5. 输出到 720×720 暖橘精致白底画布（带精致双层暖框与四角橘点缀）
+        const outSize = 720;
+        qrCanvas.width = outSize;
+        qrCanvas.height = outSize;
+        const outCtx = qrCanvas.getContext('2d');
+
+        outCtx.fillStyle = '#FFFFFF';
+        outCtx.fillRect(0, 0, outSize, outSize);
+
+        outCtx.strokeStyle = '#FBD3AB';
+        outCtx.lineWidth = 4;
+        drawQrRoundRect(outCtx, 14, 14, outSize - 28, outSize - 28, 34);
+        outCtx.stroke();
+
+        outCtx.strokeStyle = 'rgba(255, 122, 47, 0.25)';
+        outCtx.lineWidth = 1.5;
+        drawQrRoundRect(outCtx, 24, 24, outSize - 48, outSize - 48, 26);
+        outCtx.stroke();
+
+        // 四角小橘点装饰
+        outCtx.fillStyle = '#FF7A2F';
+        [
+          [34, 34],
+          [outSize - 34, 34],
+          [34, outSize - 34],
+          [outSize - 34, outSize - 34],
+        ].forEach(([cx, cy]) => {
+          outCtx.beginPath();
+          outCtx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+          outCtx.fill();
+        });
+
+        const qrMargin = 58;
+        const qrDrawSize = outSize - qrMargin * 2;
+        outCtx.imageSmoothingEnabled = true;
+        outCtx.imageSmoothingQuality = 'high';
+        outCtx.drawImage(cropCanvas, qrMargin, qrMargin, qrDrawSize, qrDrawSize);
+
+        qrCanvas.classList.remove('hidden');
+        qrImg.classList.add('hidden');
+        qrFallback.classList.add('hidden');
+        if (dlBtn) dlBtn.classList.remove('hidden');
+        if (dlCardBtn) dlCardBtn.classList.remove('hidden');
+      } catch (err) {
+        // 若浏览器限制直接读取本地图片像素，安全回退为原图显示
+        qrImg.src = fallbackSrc;
+        qrCanvas.classList.add('hidden');
+        qrImg.classList.remove('hidden');
+        qrFallback.classList.add('hidden');
+      }
+    }
+
+    function drawQrRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadBeautifiedGroupQr() {
+      const qrCanvas = document.getElementById('groupQrCanvas');
+      if (!qrCanvas || qrCanvas.classList.contains('hidden')) return;
+      const link = document.createElement('a');
+      link.download = 'group-qr-orange.png';
+      link.href = qrCanvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('已下载橘色美化版群聊二维码 PNG！');
+    }
+
+    function downloadGroupQrInviteCard() {
+      const qrCanvas = document.getElementById('groupQrCanvas');
+      if (!qrCanvas || qrCanvas.classList.contains('hidden')) return;
+
+      const W = 760;
+      const H = 1020;
+      const card = document.createElement('canvas');
+      card.width = W;
+      card.height = H;
+      const ctx = card.getContext('2d');
+
+      // 暖奶油到蜜桃橘渐变背景
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#FFFBF6');
+      grad.addColorStop(0.55, '#FFEDD8');
+      grad.addColorStop(1, '#FFD5AC');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 外框细线
+      ctx.strokeStyle = '#FBD3AB';
+      ctx.lineWidth = 4;
+      drawQrRoundRect(ctx, 24, 24, W - 48, H - 48, 38);
+      ctx.stroke();
+
+      // 顶部胶囊
+      const pillW = 340;
+      const pillH = 44;
+      ctx.fillStyle = '#FF7A2F';
+      drawQrRoundRect(ctx, (W - pillW) / 2, 56, pillW, pillH, 22);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 19px "Noto Sans SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🍊 PITTSBURGH YURI MEETUP', W / 2, 56 + pillH / 2 + 1);
+
+      // 主副标题
+      ctx.fillStyle = '#43220E';
+      ctx.font = '900 44px "Noto Sans SC", sans-serif';
+      ctx.fillText('匹兹堡百合豚讨论会', W / 2, 152);
+
+      ctx.fillStyle = '#EA580C';
+      ctx.font = 'bold 23px "Noto Sans SC", sans-serif';
+      ctx.fillText('线下聚会同好筹备微信群 · 扫码加入', W / 2, 202);
+
+      // 中央白卡
+      const boxW = 540;
+      const boxH = 620;
+      const boxX = (W - boxW) / 2;
+      const boxY = 246;
+      ctx.save();
+      ctx.shadowColor = 'rgba(234, 88, 12, 0.18)';
+      ctx.shadowBlur = 36;
+      ctx.shadowOffsetY = 14;
+      ctx.fillStyle = '#FFFFFF';
+      drawQrRoundRect(ctx, boxX, boxY, boxW, boxH, 36);
+      ctx.fill();
+      ctx.restore();
+
+      const drawQrSize = 468;
+      ctx.drawImage(qrCanvas, (W - drawQrSize) / 2, boxY + 34, drawQrSize, drawQrSize);
+
+      ctx.fillStyle = '#7C4A2B';
+      ctx.font = 'bold 21px "Noto Sans SC", sans-serif';
+      ctx.fillText('微信扫一扫或长按识别进群交流', W / 2, boxY + 558);
+
+      // 底部补充提示
+      ctx.fillStyle = '#7C4A2B';
+      ctx.font = '500 19px "Noto Sans SC", sans-serif';
+      ctx.fillText('时间地点同步 · 提前扩列 · 无料拼盘交流', W / 2, 932);
+
+      const link = document.createElement('a');
+      link.download = 'pgh-yuri-group-invite-card.png';
+      link.href = card.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('已下载完整橘色微信群邀请卡 PNG！');
     }
 
     /* =========================================================
@@ -977,32 +1681,39 @@ const DEFAULT_RIGHT_ARTS = [
         return;
       }
 
-      placeholder.classList.add('hidden');
-      visual.classList.remove('hidden');
-
       const nextSrc = list[state[side].index];
-      if (animate && img.src) {
+
+      // 如果相对路径图片在本地预览环境不存在，优雅回退显示占位展位，不留裂图
+      img.onerror = () => {
+        placeholder.classList.remove('hidden');
+        visual.classList.add('hidden');
+        dots.classList.add('hidden');
+      };
+
+      img.onload = () => {
+        placeholder.classList.add('hidden');
+        visual.classList.remove('hidden');
+        img.classList.remove('is-fading');
+        if (list.length > 1) {
+          dots.classList.remove('hidden');
+          dots.innerHTML = list
+            .map((_, i) => {
+              const active = i === state[side].index ? 'active' : '';
+              return `<button type="button" class="standee-dot ${active}" onclick="selectArt('${side}', ${i})" aria-label="切换到第 ${i + 1} 张"></button>`;
+            })
+            .join('');
+        } else {
+          dots.classList.add('hidden');
+        }
+      };
+
+      if (animate && img.getAttribute('src')) {
         img.classList.add('is-fading');
         setTimeout(() => {
           img.src = nextSrc;
-          img.onload = () => img.classList.remove('is-fading');
-          setTimeout(() => img.classList.remove('is-fading'), 120);
-        }, 200);
+        }, 180);
       } else {
         img.src = nextSrc;
-        img.classList.remove('is-fading');
-      }
-
-      if (list.length > 1) {
-        dots.classList.remove('hidden');
-        dots.innerHTML = list
-          .map((_, i) => {
-            const active = i === state[side].index ? 'active' : '';
-            return `<button type="button" class="standee-dot ${active}" onclick="selectArt('${side}', ${i})" aria-label="切换到第 ${i + 1} 张"></button>`;
-          })
-          .join('');
-      } else {
-        dots.classList.add('hidden');
       }
     }
 
@@ -1045,6 +1756,7 @@ const DEFAULT_RIGHT_ARTS = [
       state.mode = mode;
       ['leftStandee', 'rightStandee'].forEach((id) => {
         const el = document.getElementById(id);
+        if (!el) return;
         el.classList.remove('mode-cutout', 'mode-frame');
         el.classList.add(mode === 'frame' ? 'mode-frame' : 'mode-cutout');
       });
@@ -1059,16 +1771,33 @@ const DEFAULT_RIGHT_ARTS = [
 
     function setStandeeScale(val) {
       document.documentElement.style.setProperty('--standee-scale', val);
-      document.getElementById('scaleValueLabel').textContent = Math.round(val * 100) + '%';
+      const label = document.getElementById('scaleValueLabel');
+      if (label) label.textContent = Math.round(val * 100) + '%';
     }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = '🍊 ' + msg;
       toast.classList.add('show');
       if (state.toastTimer) clearTimeout(state.toastTimer);
       state.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
+
+    // 显式挂载全局方法，保证任何预览沙箱内联事件均可调用
+    window.scrollToTop = scrollToTop;
+    window.handleGroupQrFile = handleGroupQrFile;
+    window.downloadBeautifiedGroupQr = downloadBeautifiedGroupQr;
+    window.downloadGroupQrInviteCard = downloadGroupQrInviteCard;
+    window.triggerUpload = triggerUpload;
+    window.handleSideFiles = handleSideFiles;
+    window.handleAutoSplitFiles = handleAutoSplitFiles;
+    window.stepArt = stepArt;
+    window.selectArt = selectArt;
+    window.toggleSlideshow = toggleSlideshow;
+    window.toggleDebugPanel = toggleDebugPanel;
+    window.setDisplayMode = setDisplayMode;
+    window.setStandeeScale = setStandeeScale;
   </script>
 </body>
 </html>
