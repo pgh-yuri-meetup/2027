@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>匹兹堡百合豚线下聚会 · 意向征集问卷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       橘里橘气主题变量
+       ========================================================= */
+    :root {
+      --bg-top: #FFF8F0;
+      --bg-bottom: #FFEDD8;
+      --primary: #FF7A2F;
+      --primary-deep: #EA580C;
+      --accent: #FDBA74;
+      --accent-soft: #FFF1E0;
+      --border: #FCD9B6;
+      --text-main: #43220E;
+      --text-muted: #7C4A2B;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --shadow-warm: 0 18px 42px -14px rgba(234, 88, 12, 0.16);
+      --standee-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 暖橘自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF3E4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FDBA74;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF7A2F;
+    }
+
+    /* 顶部微妙橘色阅读进度条 */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #FDBA74, #FF7A2F, #F97316);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* 背景低透明度橘子切片与百合花瓣细线条装饰 */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-decor svg {
+      position: absolute;
+      opacity: 0.12;
+      color: #F97316;
+    }
+    .bg-decor .citrus-1 {
+      top: -40px;
+      left: 4%;
+      width: 240px;
+      height: 240px;
+    }
+    .bg-decor .lily-1 {
+      top: 18%;
+      right: 5%;
+      width: 210px;
+      height: 210px;
+      opacity: 0.10;
+    }
+    .bg-decor .citrus-2 {
+      bottom: 6%;
+      left: 10%;
+      width: 180px;
+      height: 180px;
+      opacity: 0.08;
+    }
+
+    /* =========================================================
+       左右两侧固定立绘 (position: fixed)
+       ========================================================= */
+    .side-standee {
+      position: fixed;
+      bottom: 16px;
+      width: clamp(180px, calc((100vw - 740px) / 2 - 24px), 360px);
+      height: 84vh;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      pointer-events: none;
+    }
+    .side-standee.left {
+      left: 16px;
+    }
+    .side-standee.right {
+      right: 16px;
+    }
+
+    /* 屏幕小于 1120px 自动隐藏两侧立绘，保证中间问卷舒适填写 */
+    @media (max-width: 1119px) {
+      .side-standee {
+        display: none !important;
+      }
+    }
+
+    .standee-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    /* 透明立绘模式 (cutout) */
+    .side-standee.mode-cutout .standee-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .side-standee.mode-cutout .standee-img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 14px 26px rgba(234, 88, 12, 0.22));
+      transform: scale(var(--standee-scale));
+      transform-origin: bottom center;
+      transition: opacity 0.45s ease, transform 0.35s ease;
+      user-select: none;
+    }
+
+    /* 拍立得/画框海报模式 (frame) */
+    .side-standee.mode-frame .standee-visual {
+      width: 92%;
+      height: 70vh;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 10px 10px 26px 10px;
+      box-shadow: 0 18px 36px -12px rgba(234, 88, 12, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transform: scale(var(--standee-scale));
+      transform-origin: bottom center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .side-standee.mode-frame .standee-visual:hover {
+      box-shadow: 0 22px 42px -10px rgba(234, 88, 12, 0.28);
+    }
+    .side-standee.mode-frame .standee-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      transition: opacity 0.45s ease;
+      user-select: none;
+    }
+
+    .standee-img.is-fading {
+      opacity: 0;
+    }
+
+    /* 空状态占位展位 */
+    .standee-placeholder {
+      width: 88%;
+      height: 62vh;
+      margin-bottom: 16px;
+      border: 2px dashed rgba(255, 122, 47, 0.45);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .standee-placeholder:hover {
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-3px);
+    }
+    .standee-placeholder-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .standee-placeholder-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .standee-placeholder-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 极简多图圆点切换器 */
+    .standee-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 240, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(67, 34, 14, 0.08);
+      z-index: 30;
+    }
+    .standee-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: #FDBA74;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+    .standee-dot.active {
+      width: 20px;
+      background: var(--primary);
+    }
+
+    /* =========================================================
+       中间主内容区 (max-width: 720px)
+       ========================================================= */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    /* 顶部主视觉 Header */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #FF8E3C 0%, #FF7A2F 55%, #F97316 100%);
+      color: #FFFFFF;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 36px -12px rgba(249, 115, 22, 0.35);
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 16px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .hero-subtitle {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: rgba(255, 248, 240, 0.95);
+      font-weight: 400;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .hero-tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    /* 问卷磨砂主卡片 */
+    .form-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-warm);
+      overflow: hidden;
+    }
+
+    /* 卡片顶部提示条 */
+    .form-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 14px 20px;
+      background: rgba(255, 241, 224, 0.72);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .form-notice-text {
+      flex: 1;
+      min-width: 220px;
+      line-height: 1.5;
+    }
+    .form-notice-text strong {
+      color: var(--text-main);
+    }
+    .external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--primary-deep);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .external-link:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* iframe 嵌入区与加载层 */
+    .iframe-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 600px;
+      background: #FFFFFF;
+    }
+    .iframe-loader {
+      position: absolute;
+      inset: 0;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      z-index: 5;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .iframe-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .citrus-spinner {
+      font-size: 38px;
+      animation: spinPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes spinPulse {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .loader-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    #googleFormIframe {
+      display: block;
+      width: 100%;
+      height: 2650px;
+      border: 0;
+    }
+    @media (max-width: 640px) {
+      #googleFormIframe {
+        height: 2950px;
+      }
+      .hero-card {
+        padding: 22px 18px;
+      }
+      .form-notice {
+        padding: 12px 16px;
+      }
+    }
+
+    /* 卡片底部温馨页脚 */
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(255, 248, 240, 0.85);
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .back-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .back-top-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-deep);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       右下角悬浮“🎨 立绘调试”按钮与轻量浮层面板
+       ========================================================= */
+    .debug-fab-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .debug-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(67, 34, 14, 0.12);
+      transition: all 0.2s ease;
+    }
+    .debug-fab:hover {
+      border-color: var(--primary);
+      color: var(--primary-deep);
+      transform: translateY(-2px);
+    }
+
+    .debug-panel {
+      width: 280px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(67, 34, 14, 0.16);
+      font-size: 12.5px;
+      color: var(--text-main);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .debug-panel.open {
+      display: flex;
+    }
+    .debug-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--primary-deep);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .debug-close {
+      background: none;
+      border: none;
+      font-size: 16px;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .debug-btn-primary {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #FF8E3C, #F97316);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .debug-btn-primary:hover {
+      opacity: 0.92;
+    }
+    .debug-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .debug-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-top);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .debug-btn:hover {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+    .debug-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .debug-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .debug-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 轻量 Toast 提示 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: #43220E;
+      color: #FFF8F0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(67, 34, 14, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 90;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部阅读进度条 -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- 背景低透明度橘子切片与百合花瓣细线条 SVG 装饰 -->
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="citrus-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="60" cy="60" r="54" />
+      <circle cx="60" cy="60" r="46" stroke-dasharray="4 4" />
+      <path d="M60 14V106M14 60H106M27 27L93 93M93 27L27 93" />
+    </svg>
+    <svg class="lily-1" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M60 12C70 34 86 44 108 56C86 68 70 78 60 108C50 78 34 68 12 56C34 44 50 34 60 12Z" />
+      <circle cx="60" cy="56" r="8" />
+    </svg>
+    <svg class="citrus-2" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="60" cy="60" r="50" />
+      <path d="M60 10V110M10 60H110M25 25L95 95M95 25L25 95" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       左侧固定立绘 (position: fixed)
+       ========================================================= -->
+  <aside id="leftStandee" class="side-standee left mode-cutout" aria-label="左侧固定立绘">
+    <div class="standee-stage">
+      <div id="leftPlaceholder" class="standee-placeholder" onclick="triggerUpload('left')" title="点击加载本地立绘预览">
+        <div class="standee-placeholder-icon">🍊</div>
+        <div class="standee-placeholder-title">左侧立绘展位</div>
+        <div class="standee-placeholder-sub">点击加载本地立绘预览<br />支持多选自动轮播</div>
+      </div>
+      <div id="leftVisual" class="standee-visual hidden" onclick="stepArt('left', 1)" title="点击切换下一张立绘">
+        <img id="leftImg" class="standee-img" alt="左侧角色立绘" />
+      </div>
+      <div id="leftDots" class="standee-dots hidden"></div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       右侧固定立绘 (position: fixed)
+       ========================================================= -->
+  <aside id="rightStandee" class="side-standee right mode-cutout" aria-label="右侧固定立绘">
+    <div class="standee-stage">
+      <div id="rightPlaceholder" class="standee-placeholder" onclick="triggerUpload('right')" title="点击加载本地立绘预览">
+        <div class="standee-placeholder-icon">🌸</div>
+        <div class="standee-placeholder-title">右侧立绘展位</div>
+        <div class="standee-placeholder-sub">点击加载本地立绘预览<br />支持多选自动轮播</div>
+      </div>
+      <div id="rightVisual" class="standee-visual hidden" onclick="stepArt('right', 1)" title="点击切换下一张立绘">
+        <img id="rightImg" class="standee-img" alt="右侧角色立绘" />
+      </div>
+      <div id="rightDots" class="standee-dots hidden"></div>
+    </div>
+  </aside>
+
+  <!-- 隐藏的本地图片选择控件 -->
+  <input id="autoFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleAutoSplitFiles(this.files)" />
+  <input id="leftFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleSideFiles('left', this.files)" />
+  <input id="rightFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleSideFiles('right', this.files)" />
+
+  <!-- =========================================================
+       中间主内容区：Header + 真实 Google Form 嵌套卡片
+       ========================================================= -->
+  <main class="main-container">
+    <!-- 顶部主视觉 Header -->
+    <header class="hero-card">
+      <div class="hero-badge">🍊 Pittsburgh Yuri Meetup · 线下同好聚会</div>
+      <h1 class="hero-title">匹兹堡百合豚线下聚会</h1>
+      <p class="hero-subtitle">意向征集与活动脑洞收集 · 橘里橘气等你来玩</p>
+      <div class="hero-tags">
+        <span class="hero-tag">CP &amp; 作品安利</span>
+        <span class="hero-tag">PPT 演讲整活</span>
+        <span class="hero-tag">才艺展演 &amp; 辩论</span>
+        <span class="hero-tag">线下扩列无料交换</span>
+      </div>
+    </header>
+
+    <!-- 问卷嵌套主卡片 -->
+    <section class="form-card" aria-label="意向征集问卷">
+      <!-- 顶部简洁提示条 + 备用直达链接 -->
+      <div class="form-notice">
+        <div class="form-notice-text">
+          📌 <strong>填写说明：</strong>前面两道必填题（联系邮箱、Staff 意向）用于统计人数，其余内容全部选填，可直接向下滑动填写。
+        </div>
+        <a
+          id="directFormLink"
+          href="https://forms.gle/oGJ7cwUsVYp6yWRF8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="external-link"
+        >
+          ↗ 在新标签页打开
+        </a>
+      </div>
+
+      <!-- Google Form iframe 容器 -->
+      <div class="iframe-wrapper">
+        <div id="iframeLoader" class="iframe-loader">
+          <div class="citrus-spinner">🍊</div>
+          <div class="loader-text">正在加载问卷，请稍候…</div>
+        </div>
+        <iframe
+          id="googleFormIframe"
+          title="匹兹堡百合豚线下聚会意向征集问卷"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          scrolling="yes"
+        >
+          正在加载问卷…
+        </iframe>
+      </div>
+
+      <!-- 温馨小页脚 + 回到顶部 -->
+      <footer class="form-footer">
+        <span>🍊 匹兹堡百合豚线下聚会筹备组 · 仅通过邮箱发送活动确认通知，不会对外公开</span>
+        <button type="button" class="back-top-btn" onclick="scrollToTop()">↑ 回到顶部</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       右下角悬浮“🎨 立绘调试”面板（仅在 SHOW_ART_PREVIEW_CONTROLS = true 时显示）
+       ========================================================= -->
+  <div id="debugFabWrap" class="debug-fab-wrap hidden">
+    <div id="debugPanel" class="debug-panel">
+      <div class="debug-panel-header">
+        <span>🎨 立绘调试面板</span>
+        <button type="button" class="debug-close" onclick="toggleDebugPanel()" aria-label="关闭面板">×</button>
+      </div>
+
+      <button type="button" class="debug-btn-primary" onclick="document.getElementById('autoFileInput').click()">
+        ✨ 一次多选图片（自动分配左右）
+      </button>
+
+      <div class="debug-grid-2">
+        <button type="button" class="debug-btn" onclick="triggerUpload('left')">🖼️ 传左侧图</button>
+        <button type="button" class="debug-btn" onclick="triggerUpload('right')">🖼️ 传右侧图</button>
+      </div>
+
+      <div>
+        <div style="font-weight: 600; margin-bottom: 6px;">展示模式</div>
+        <div class="debug-grid-2">
+          <button id="modeCutoutBtn" type="button" class="debug-btn active" onclick="setDisplayMode('cutout')">透明立绘模式</button>
+          <button id="modeFrameBtn" type="button" class="debug-btn" onclick="setDisplayMode('frame')">画框海报模式</button>
+        </div>
+      </div>
+
+      <div class="debug-row">
+        <span style="font-weight: 600;">多图自动轮播</span>
+        <button id="slideshowToggleBtn" type="button" class="debug-btn" onclick="toggleSlideshow()">⏸ 暂停轮播</button>
+      </div>
+
+      <div>
+        <div class="debug-row" style="margin-bottom: 4px;">
+          <span style="font-weight: 600;">立绘缩放大小</span>
+          <span id="scaleValueLabel" style="color: var(--primary-deep); font-weight: 700;">100%</span>
+        </div>
+        <input
+          id="scaleRange"
+          type="range"
+          min="0.75"
+          max="1.2"
+          step="0.05"
+          value="1"
+          class="debug-range"
+          oninput="setStandeeScale(this.value)"
+        />
+      </div>
+    </div>
+
+    <button type="button" class="debug-fab" onclick="toggleDebugPanel()">
+      <span>🎨</span>
+      <span>立绘调试</span>
+    </button>
+  </div>
+
+  <!-- 轻量 Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+       🚀 部署配置区（上传 GitHub Pages 前可在此修改）
+       ========================================================= */
+    const GOOGLE_FORM_EMBED_URL = 'https://docs.google.com/forms/d/1pqnwduZU_ZTWgc8JJONU7zcy2zwhZwKPlJhAPSdAckQ/viewform?embedded=true';
+    const GOOGLE_FORM_DIRECT_URL = 'https://forms.gle/oGJ7cwUsVYp6yWRF8';
+
+    // 左侧固定立绘路径（正式部署到 GitHub Pages 时，把图片放进 images/ 目录并取消注释即可）
+    // 把你的图片路径填进左右两组（数量随意，会自动轮播）
+const DEFAULT_LEFT_ARTS = [
+  "images/art1.png",
+  "images/art2.png",
+  "images/art6.png"
+];
+const DEFAULT_RIGHT_ARTS = [
+  "images/art3.png",
+  "images/art4.png",
+  "images/art5.png"
+];
+
+
+    // 立绘默认展示模式：'cutout'（透明立绘带柔和投影） | 'frame'（精致暖橘拍立得/画框海报）
+    const ART_DISPLAY_MODE = 'cutout';
+
+    // 多张立绘自动轮播间隔（毫秒），设为 0 则关闭自动轮播
+    const AUTO_SLIDESHOW_MS = 6000;
+
+    // 正式部署到 GitHub Pages 并填好上方图片路径后，可改为 false 隐藏右下角“🎨 立绘调试”按钮，让页面更纯净
+    const SHOW_ART_PREVIEW_CONTROLS = false;
+
+    /* =========================================================
+       内部状态与初始化
+       ========================================================= */
+    const state = {
+      left: { images: [...DEFAULT_LEFT_ARTS], index: 0 },
+      right: { images: [...DEFAULT_RIGHT_ARTS], index: 0 },
+      mode: ART_DISPLAY_MODE,
+      slideshowPlaying: AUTO_SLIDESHOW_MS > 0,
+      slideshowTimer: null,
+      toastTimer: null,
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. 挂载 Google Form 链接与加载状态
+      const iframe = document.getElementById('googleFormIframe');
+      const loader = document.getElementById('iframeLoader');
+      const directLink = document.getElementById('directFormLink');
+
+      directLink.href = GOOGLE_FORM_DIRECT_URL;
+      iframe.addEventListener('load', () => {
+        loader.classList.add('hidden');
+      });
+      iframe.src = GOOGLE_FORM_EMBED_URL;
+
+      // 兜底：3.5 秒后确保隐藏加载层，避免某些浏览器插件阻止 onload
+      setTimeout(() => loader.classList.add('hidden'), 3500);
+
+      // 2. 初始化立绘与调试面板
+      setDisplayMode(state.mode);
+      renderSide('left', false);
+      renderSide('right', false);
+
+      if (SHOW_ART_PREVIEW_CONTROLS) {
+        document.getElementById('debugFabWrap').classList.remove('hidden');
+      }
+
+      startSlideshowTimer();
+      updateSlideshowButton();
+
+      // 3. 顶部阅读进度条监听
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    });
+
+    /* =========================================================
+       顶部阅读进度条 & 回到顶部
+       ========================================================= */
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       立绘加载、渲染与自动轮播
+       ========================================================= */
+    function triggerUpload(side) {
+      document.getElementById(side === 'left' ? 'leftFileInput' : 'rightFileInput').click();
+    }
+
+    function handleSideFiles(side, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const urls = Array.from(fileList).map((f) => URL.createObjectURL(f));
+      state[side].images = urls;
+      state[side].index = 0;
+      renderSide(side, false);
+      showToast(`已为${side === 'left' ? '左侧' : '右侧'}加载 ${urls.length} 张立绘`);
+    }
+
+    function handleAutoSplitFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const urls = Array.from(fileList).map((f) => URL.createObjectURL(f));
+      const leftUrls = [];
+      const rightUrls = [];
+
+      urls.forEach((url, idx) => {
+        if (idx % 2 === 0) leftUrls.push(url);
+        else rightUrls.push(url);
+      });
+
+      if (leftUrls.length > 0) {
+        state.left.images = leftUrls;
+        state.left.index = 0;
+        renderSide('left', false);
+      }
+      if (rightUrls.length > 0) {
+        state.right.images = rightUrls;
+        state.right.index = 0;
+        renderSide('right', false);
+      }
+      showToast(`已自动分配 ${urls.length} 张立绘到左右两侧`);
+    }
+
+    function stepArt(side, delta) {
+      const list = state[side].images;
+      if (list.length <= 1) return;
+      state[side].index = (state[side].index + delta + list.length) % list.length;
+      renderSide(side, true);
+    }
+
+    function selectArt(side, idx) {
+      if (state[side].index === idx) return;
+      state[side].index = idx;
+      renderSide(side, true);
+    }
+
+    function renderSide(side, animate) {
+      const list = state[side].images;
+      const placeholder = document.getElementById(side + 'Placeholder');
+      const visual = document.getElementById(side + 'Visual');
+      const img = document.getElementById(side + 'Img');
+      const dots = document.getElementById(side + 'Dots');
+
+      if (!list || list.length === 0) {
+        placeholder.classList.remove('hidden');
+        visual.classList.add('hidden');
+        dots.classList.add('hidden');
+        return;
+      }
+
+      placeholder.classList.add('hidden');
+      visual.classList.remove('hidden');
+
+      const nextSrc = list[state[side].index];
+      if (animate && img.src) {
+        img.classList.add('is-fading');
+        setTimeout(() => {
+          img.src = nextSrc;
+          img.onload = () => img.classList.remove('is-fading');
+          setTimeout(() => img.classList.remove('is-fading'), 120);
+        }, 200);
+      } else {
+        img.src = nextSrc;
+        img.classList.remove('is-fading');
+      }
+
+      if (list.length > 1) {
+        dots.classList.remove('hidden');
+        dots.innerHTML = list
+          .map((_, i) => {
+            const active = i === state[side].index ? 'active' : '';
+            return `<button type="button" class="standee-dot ${active}" onclick="selectArt('${side}', ${i})" aria-label="切换到第 ${i + 1} 张"></button>`;
+          })
+          .join('');
+      } else {
+        dots.classList.add('hidden');
+      }
+    }
+
+    function startSlideshowTimer() {
+      if (state.slideshowTimer) clearInterval(state.slideshowTimer);
+      if (!state.slideshowPlaying || AUTO_SLIDESHOW_MS <= 0) return;
+
+      state.slideshowTimer = setInterval(() => {
+        if (state.left.images.length > 1) stepArt('left', 1);
+        if (state.right.images.length > 1) stepArt('right', 1);
+      }, AUTO_SLIDESHOW_MS);
+    }
+
+    function toggleSlideshow() {
+      state.slideshowPlaying = !state.slideshowPlaying;
+      updateSlideshowButton();
+      if (state.slideshowPlaying) {
+        startSlideshowTimer();
+        showToast('已开启立绘自动轮播');
+      } else {
+        if (state.slideshowTimer) clearInterval(state.slideshowTimer);
+        showToast('已暂停立绘自动轮播');
+      }
+    }
+
+    function updateSlideshowButton() {
+      const btn = document.getElementById('slideshowToggleBtn');
+      if (!btn) return;
+      btn.textContent = state.slideshowPlaying ? '⏸ 暂停轮播' : '▶ 开启轮播';
+    }
+
+    /* =========================================================
+       调试面板控制：模式切换、缩放、开关
+       ========================================================= */
+    function toggleDebugPanel() {
+      document.getElementById('debugPanel').classList.toggle('open');
+    }
+
+    function setDisplayMode(mode) {
+      state.mode = mode;
+      ['leftStandee', 'rightStandee'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.classList.remove('mode-cutout', 'mode-frame');
+        el.classList.add(mode === 'frame' ? 'mode-frame' : 'mode-cutout');
+      });
+
+      const cutoutBtn = document.getElementById('modeCutoutBtn');
+      const frameBtn = document.getElementById('modeFrameBtn');
+      if (cutoutBtn && frameBtn) {
+        cutoutBtn.classList.toggle('active', mode === 'cutout');
+        frameBtn.classList.toggle('active', mode === 'frame');
+      }
+    }
+
+    function setStandeeScale(val) {
+      document.documentElement.style.setProperty('--standee-scale', val);
+      document.getElementById('scaleValueLabel').textContent = Math.round(val * 100) + '%';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = '🍊 ' + msg;
+      toast.classList.add('show');
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>
